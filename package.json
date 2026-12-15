@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/T4vinh0h/AulaGit/issues"
   },
-  "homepage": "https://github.com/T4vinh0h/AulaGit#readme"
+  "homepage": "https://github.com/T4vinh0h/AulaGit#readme",
+  "dependencies": {
+    "prompt-sync": "^4.2.0"
+  }
 }
