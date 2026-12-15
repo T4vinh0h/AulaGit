@@ -3,11 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <title>Guia Git</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/content/style.css">
 </head>
 <body>
   <div class="container">
     <h1>Guia Git Bash</h1>
+
+    <section>
+      <h2>Aulas do Curso</h2>
+      <div class="card">
+        <p><a href="#aula-1">Aula 1 - Introdução ao Git</a></p>
+        <p><a href="#aula-2">Aula 2 - Histórico e recuperação</a></p>
+        <p><a href="#aula-3">Aula 3 - Repositórios Remotos e GitHub</a></p>
+        <p><a href="#aula-4">Aula 4 - Branches, merge e colaboração</a></p>
+        <p><a href="#desfazer">Extra 1 - Desfazer alterações</a></p>
+        <p><a href="#avancado">Extra 2 - Avançado e Stash</a></p>
+        <p><a href="#fluxo">Extra 3 - Fluxo das Áreas do Git</a></p>
+      </div>
+    </section>
+
+    <section id="aula-1">
+      <h2>Aula 1 - Instalação e configuração</h2>
+      <div class="card">
+        <p>Instale o Git em git-scm.com. Abra o terminal do VS Code.</p>
+        <div class="code"><code>git --version && git config --global user.name "Seu Nome" && git config --global user.email "seu@email.com" && git config --list</code><button onclick="copiar(this)">Copiar</button></div>
+        <p><small>Nome e e-mail identificam o autor dos commits; não correspondem à autenticação do GitHub.</small></p>
+      </div>
+
+      <div class="card">
+        <p>Criando o primeiro repositório: Abra a pasta do projeto no terminal e inicialize a branch main.</p>
+        <div class="code"><code>git init -b main && git status</code><button onclick="copiar(this)">Copiar</button></div>
+        <p><small>A pasta oculta .git contém os dados de versionamento. Não a apague.</small></p>
+      </div>
+    </section>
+
     <section>
       <h2>Terminal</h2>
       <div class="card">
@@ -15,20 +44,55 @@
         <div class="code"><code>ls -la</code><button onclick="copiar(this)">Copiar</button></div>
       </div>
     </section>
-    <section>
-      <h2>Git Local</h2>
+
+    <section id="aula-2">
+      <h2>Git Local (Aula 2 - Histórico e recuperação)</h2>
       <div class="card">
         <p>Iniciar e salvar</p>
         <div class="code"><code>git init && git add . && git commit -m "msg"</code><button onclick="copiar(this)">Copiar</button></div>
       </div>
+      <div class="card">
+        <p>Ver histórico resumido e visual</p>
+        <div class="code"><code>git log --oneline --graph --all</code><button onclick="copiar(this)">Copiar</button></div>
+      </div>
     </section>
-    <section>
-      <h2>GitHub</h2>
+
+    <section id="aula-3">
+      <h2>GitHub (Aula 3 - Repositórios Remotos)</h2>
       <div class="card">
         <p>Enviar código</p>
         <div class="code"><code>git push -u origin main</code><button onclick="copiar(this)">Copiar</button></div>
       </div>
+      <div class="card">
+        <p>Clonar e baixar alterações sem mesclar</p>
+        <div class="code"><code>git clone &lt;url&gt; && git fetch && git remote -v</code><button onclick="copiar(this)">Copiar</button></div>
+      </div>
     </section>
+
+    <section id="aula-4">
+      <h2>Aula 4 - Branches, merge e colaboração</h2>
+      <div class="card">
+        <p>Criar branch, trocar (switch), mesclar e excluir</p>
+        <div class="code"><code>git branch &lt;nome&gt; && git switch &lt;nome&gt; && git merge &lt;nome&gt; && git branch -d &lt;nome&gt;</code><button onclick="copiar(this)">Copiar</button></div>
+      </div>
+    </section>
+
+    <section id="desfazer">
+      <h2>Desfazer Alterações</h2>
+      <div class="card">
+        <p>Desfazer alterações no arquivo (Working Directory)</p>
+        <div class="code"><code>git restore &lt;arquivo&gt;</code><button onclick="copiar(this)">Copiar</button></div>
+      </div>
+      <div class="card">
+        <p>Remover arquivo da área de preparação (Staging)</p>
+        <div class="code"><code>git reset HEAD &lt;arquivo&gt;</code><button onclick="copiar(this)">Copiar</button></div>
+      </div>
+      <div class="card">
+        <p>Criar um novo commit revertendo um commit anterior</p>
+        <div class="code"><code>git revert &lt;id-commit&gt;</code><button onclick="copiar(this)">Copiar</button></div>
+      </div>
+    </section>
+
     <footer><p>Estudos de Git</p></footer>
   </div>
   <script src="script/versionamento.js"></script>
