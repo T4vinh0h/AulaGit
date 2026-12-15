@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Guia Git</title>
-  <link rel="stylesheet" href="/content/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
@@ -90,6 +90,52 @@
       <div class="card">
         <p>Criar um novo commit revertendo um commit anterior</p>
         <div class="code"><code>git revert &lt;id-commit&gt;</code><button onclick="copiar(this)">Copiar</button></div>
+      </div>
+    </section>
+
+    <section id="avancado">
+      <h2>Avançado, Tags e Ajuda</h2>
+      <div class="card">
+        <p>Salvar alterações temporariamente e restaurar (Stash)</p>
+        <div class="code"><code>git stash && git stash apply && git stash pop</code><button onclick="copiar(this)">Copiar</button></div>
+      </div>
+      <div class="card">
+        <p>Reaplicar commits (Rebase) ou pegar commit específico (Cherry-pick)</p>
+        <div class="code"><code>git rebase &lt;branch&gt; && git cherry-pick &lt;id-commit&gt;</code><button onclick="copiar(this)">Copiar</button></div>
+      </div>
+      <div class="card">
+        <p>Criar e listar Tags de versão</p>
+        <div class="code"><code>git tag -a v1.0 -m "versao 1.0" && git tag</code><button onclick="copiar(this)">Copiar</button></div>
+      </div>
+      <div class="card">
+        <p>Manual de ajuda do Git</p>
+        <div class="code"><code>git help --all</code><button onclick="copiar(this)">Copiar</button></div>
+      </div>
+    </section>
+
+    <section id="fluxo">
+      <h2>Fluxo entre Áreas do Git (Local vs Remote)</h2>
+      <div class="card fluxo-grid">
+        <div class="area-box">
+          <strong>1. Working Directory</strong>
+          <p>Pasta de trabalho onde você edita os arquivos.</p>
+          <small>➔ <code>git add</code> envia para Staging</small>
+        </div>
+        <div class="area-box">
+          <strong>2. Staging Area</strong>
+          <p>Área de preparação antes de salvar a versão.</p>
+          <small>➔ <code>git commit</code> grava no Local Repo</small>
+        </div>
+        <div class="area-box">
+          <strong>3. Local Repository</strong>
+          <p>Histórico salvo na pasta oculta <code>.git</code>.</p>
+          <small>➔ <code>git push</code> envia para o Remote</small>
+        </div>
+        <div class="area-box remote">
+          <strong>4. Remote Repository (GitHub)</strong>
+          <p>Repositório online compartilhado.</p>
+          <small>⬅ <code>git fetch</code> / <code>git pull</code> traz atualizações</small>
+        </div>
       </div>
     </section>
 
