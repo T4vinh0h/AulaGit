@@ -1,146 +1,487 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>Guia Git</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="container">
-    <h1>Guia Git Bash</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Guia Git</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Guia Git Bash</h1>
 
-    <section>
-      <h2>Aulas do Curso</h2>
-      <div class="card">
-        <p><a href="#aula-1">Aula 1 - Introdução ao Git</a></p>
-        <p><a href="#aula-2">Aula 2 - Histórico e recuperação</a></p>
-        <p><a href="#aula-3">Aula 3 - Repositórios Remotos e GitHub</a></p>
-        <p><a href="#aula-4">Aula 4 - Branches, merge e colaboração</a></p>
-        <p><a href="#desfazer">Extra 1 - Desfazer alterações</a></p>
-        <p><a href="#avancado">Extra 2 - Avançado e Stash</a></p>
-        <p><a href="#fluxo">Extra 3 - Fluxo das Áreas do Git</a></p>
-      </div>
-    </section>
-
-    <section id="aula-1">
-      <h2>Aula 1 - Instalação e configuração</h2>
-      <div class="card">
-        <p>Instale o Git em git-scm.com. Abra o terminal do VS Code.</p>
-        <div class="code"><code>git --version && git config --global user.name "Seu Nome" && git config --global user.email "seu@email.com" && git config --list</code><button onclick="copiar(this)">Copiar</button></div>
-        <p><small>Nome e e-mail identificam o autor dos commits; não correspondem à autenticação do GitHub.</small></p>
-      </div>
-
-      <div class="card">
-        <p>Criando o primeiro repositório: Abra a pasta do projeto no terminal e inicialize a branch main.</p>
-        <div class="code"><code>git init -b main && git status</code><button onclick="copiar(this)">Copiar</button></div>
-        <p><small>A pasta oculta .git contém os dados de versionamento. Não a apague.</small></p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Terminal</h2>
-      <div class="card">
-        <p>Listar arquivos</p>
-        <div class="code"><code>ls -la</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-    </section>
-
-    <section id="aula-2">
-      <h2>Git Local (Aula 2 - Histórico e recuperação)</h2>
-      <div class="card">
-        <p>Iniciar e salvar</p>
-        <div class="code"><code>git init && git add . && git commit -m "msg"</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-      <div class="card">
-        <p>Ver histórico resumido e visual</p>
-        <div class="code"><code>git log --oneline --graph --all</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-    </section>
-
-    <section id="aula-3">
-      <h2>GitHub (Aula 3 - Repositórios Remotos)</h2>
-      <div class="card">
-        <p>Enviar código</p>
-        <div class="code"><code>git push -u origin main</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-      <div class="card">
-        <p>Clonar e baixar alterações sem mesclar</p>
-        <div class="code"><code>git clone &lt;url&gt; && git fetch && git remote -v</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-    </section>
-
-    <section id="aula-4">
-      <h2>Aula 4 - Branches, merge e colaboração</h2>
-      <div class="card">
-        <p>Criar branch, trocar (switch), mesclar e excluir</p>
-        <div class="code"><code>git branch &lt;nome&gt; && git switch &lt;nome&gt; && git merge &lt;nome&gt; && git branch -d &lt;nome&gt;</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-    </section>
-
-    <section id="desfazer">
-      <h2>Desfazer Alterações</h2>
-      <div class="card">
-        <p>Desfazer alterações no arquivo (Working Directory)</p>
-        <div class="code"><code>git restore &lt;arquivo&gt;</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-      <div class="card">
-        <p>Remover arquivo da área de preparação (Staging)</p>
-        <div class="code"><code>git reset HEAD &lt;arquivo&gt;</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-      <div class="card">
-        <p>Criar um novo commit revertendo um commit anterior</p>
-        <div class="code"><code>git revert &lt;id-commit&gt;</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-    </section>
-
-    <section id="avancado">
-      <h2>Avançado, Tags e Ajuda</h2>
-      <div class="card">
-        <p>Salvar alterações temporariamente e restaurar (Stash)</p>
-        <div class="code"><code>git stash && git stash apply && git stash pop</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-      <div class="card">
-        <p>Reaplicar commits (Rebase) ou pegar commit específico (Cherry-pick)</p>
-        <div class="code"><code>git rebase &lt;branch&gt; && git cherry-pick &lt;id-commit&gt;</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-      <div class="card">
-        <p>Criar e listar Tags de versão</p>
-        <div class="code"><code>git tag -a v1.0 -m "versao 1.0" && git tag</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-      <div class="card">
-        <p>Manual de ajuda do Git</p>
-        <div class="code"><code>git help --all</code><button onclick="copiar(this)">Copiar</button></div>
-      </div>
-    </section>
-
-    <section id="fluxo">
-      <h2>Fluxo entre Áreas do Git (Local vs Remote)</h2>
-      <div class="card fluxo-grid">
-        <div class="area-box">
-          <strong>1. Working Directory</strong>
-          <p>Pasta de trabalho onde você edita os arquivos.</p>
-          <small>➔ <code>git add</code> envia para Staging</small>
+      <section>
+        <h2>Aulas do Curso</h2>
+        <div class="card">
+          <p><a href="#aula-1">Aula 1 - Configuração e Inicialização</a></p>
+          <p><a href="#terminal">Terminal Bash</a></p>
+          <p><a href="#aula-2">Aula 2 - Fluxo Local e Histórico</a></p>
+          <p><a href="#aula-3">Aula 3 - Repositórios Remotos e GitHub</a></p>
+          <p><a href="#aula-4">Aula 4 - Branches e Merge</a></p>
+          <p><a href="#desfazer">Extra 1 - Desfazer Alterações</a></p>
+          <p><a href="#avancado">Extra 2 - Avançado, Stash e Tags</a></p>
+          <p><a href="#fluxo">Extra 3 - Fluxo das Áreas do Git</a></p>
         </div>
-        <div class="area-box">
-          <strong>2. Staging Area</strong>
-          <p>Área de preparação antes de salvar a versão.</p>
-          <small>➔ <code>git commit</code> grava no Local Repo</small>
-        </div>
-        <div class="area-box">
-          <strong>3. Local Repository</strong>
-          <p>Histórico salvo na pasta oculta <code>.git</code>.</p>
-          <small>➔ <code>git push</code> envia para o Remote</small>
-        </div>
-        <div class="area-box remote">
-          <strong>4. Remote Repository (GitHub)</strong>
-          <p>Repositório online compartilhado.</p>
-          <small>⬅ <code>git fetch</code> / <code>git pull</code> traz atualizações</small>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <footer><p>Estudos de Git</p></footer>
-  </div>
-  <script src="script/versionamento.js"></script>
-</body>
+      <section id="aula-1">
+        <h2>Aula 1 - Configuração e Inicialização</h2>
+
+        <div class="card">
+          <p>
+            <strong>Verificar versão do Git:</strong> Mostra a versão instalada
+            no sistema.
+          </p>
+          <div class="code">
+            <code>git --version</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Configurar nome do autor:</strong> Define o nome que
+            aparecerá nos seus commits.
+          </p>
+          <div class="code">
+            <code>git config --global user.name "Seu Nome"</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Configurar e-mail do autor:</strong> Define o e-mail
+            vinculado aos seus commits.
+          </p>
+          <div class="code">
+            <code>git config --global user.email "seu@email.com"</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+          <p>
+            <small
+              >Nome e e-mail identificam o autor; não correspondem à senha do
+              GitHub.</small
+            >
+          </p>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Listar configurações:</strong> Exibe todas as configurações
+            atuais do Git.
+          </p>
+          <div class="code">
+            <code>git config --list</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Iniciar repositório:</strong> Cria a pasta oculta
+            <code>.git</code> para começar a rastrear o projeto.
+          </p>
+          <div class="code">
+            <code>git init</code><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Iniciar repositório já na branch main:</strong> Inicia o Git
+            definindo o nome da branch principal como <code>main</code>.
+          </p>
+          <div class="code">
+            <code>git init -b main</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+          <p>
+            <small
+              >A pasta oculta .git contém os dados de versionamento. Não a
+              apague.</small
+            >
+          </p>
+        </div>
+      </section>
+
+      <section id="terminal">
+        <h2>Terminal Bash</h2>
+        <div class="card">
+          <p>
+            <strong>Listar arquivos:</strong> Mostra todos os arquivos da pasta
+            atual, inclusive ocultos.
+          </p>
+          <div class="code">
+            <code>ls -la</code><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="aula-2">
+        <h2>Aula 2 - Fluxo Local e Histórico</h2>
+
+        <div class="card">
+          <p>
+            <strong>Verificar status:</strong> Mostra arquivos novos,
+            modificados ou prontos para commit.
+          </p>
+          <div class="code">
+            <code>git status</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Preparar um arquivo específico:</strong> Envia apenas o
+            arquivo indicado para a área de preparação (Staging).
+          </p>
+          <div class="code">
+            <code>git add index.html</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Preparar alterações da pasta atual:</strong> Adiciona todos
+            os arquivos novos e modificados da pasta onde você está.
+          </p>
+          <div class="code">
+            <code>git add .</code><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Preparar tudo no projeto inteiro:</strong> Adiciona todas as
+            modificações, criações e exclusões de todo o repositório.
+          </p>
+          <div class="code">
+            <code>git add -A</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Salvar versão (Commit):</strong> Grava no histórico tudo o
+            que foi preparado no <code>git add</code> com uma mensagem.
+          </p>
+          <div class="code">
+            <code>git commit -m "feat: mensagem descritiva"</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Ver histórico completo:</strong> Exibe todos os commits
+            feitos, com autor, data e código hash.
+          </p>
+          <div class="code">
+            <code>git log</code><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Ver histórico resumido e visual:</strong> Mostra cada commit
+            em uma linha junto com o gráfico das branches.
+          </p>
+          <div class="code">
+            <code>git log --oneline --graph --all</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="aula-3">
+        <h2>Aula 3 - Repositórios Remotos e GitHub</h2>
+
+        <div class="card">
+          <p>
+            <strong>Clonar repositório:</strong> Baixa uma cópia completa de um
+            projeto remoto para o seu computador.
+          </p>
+          <div class="code">
+            <code>git clone https://github.com</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Conectar ao repositório remoto:</strong> Vincula sua pasta
+            local a um repositório online chamado <code>origin</code>.
+          </p>
+          <div class="code">
+            <code>git remote add origin https://github.com</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Ver conexões remotas:</strong> Lista os endereços remotos
+            configurados no projeto.
+          </p>
+          <div class="code">
+            <code>git remote -v</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Enviar commits (Push):</strong> Sobe suas versões salvas
+            localmente para o GitHub.
+          </p>
+          <div class="code">
+            <code>git push -u origin main</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Baixar atualizações sem mesclar:</strong> Verifica e baixa
+            novidades do GitHub sem alterar seus arquivos atuais.
+          </p>
+          <div class="code">
+            <code>git fetch</code><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Baixar e mesclar atualizações (Pull):</strong> Puxa as
+            alterações do GitHub e já aplica na sua branch local.
+          </p>
+          <div class="code">
+            <code>git pull origin main</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="aula-4">
+        <h2>Aula 4 - Branches e Merge</h2>
+
+        <div class="card">
+          <p>
+            <strong>Listar branches:</strong> Mostra todas as ramificações
+            locais e destaca em qual você está.
+          </p>
+          <div class="code">
+            <code>git branch</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Criar nova branch:</strong> Cria uma linha paralela de
+            desenvolvimento sem mudar para ela.
+          </p>
+          <div class="code">
+            <code>git branch nova-feature</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Trocar de branch (Switch):</strong> Muda para outra branch
+            existente.
+          </p>
+          <div class="code">
+            <code>git switch nova-feature</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Criar e já entrar na branch:</strong> Atalho que cria a
+            branch e muda para ela ao mesmo tempo.
+          </p>
+          <div class="code">
+            <code>git checkout -b nova-feature</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Mesclar branches (Merge):</strong> Traz os commits de outra
+            branch para dentro da branch atual.
+          </p>
+          <div class="code">
+            <code>git merge nova-feature</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Excluir branch:</strong> Apaga uma branch local que já foi
+            mesclada e não é mais necessária.
+          </p>
+          <div class="code">
+            <code>git branch -d nova-feature</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="desfazer">
+        <h2>Desfazer Alterações</h2>
+
+        <div class="card">
+          <p>
+            <strong>Descartar edição no arquivo:</strong> Volta o arquivo ao
+            estado do último commit (apaga edições não salvas).
+          </p>
+          <div class="code">
+            <code>git restore index.html</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Tirar arquivo do Staging:</strong> Remove o arquivo da
+            preparação sem perder o que você editou nele.
+          </p>
+          <div class="code">
+            <code>git reset HEAD index.html</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Reverter um commit com segurança:</strong> Cria um novo
+            commit que desfaz exatamente as mudanças de um commit antigo.
+          </p>
+          <div class="code">
+            <code>git revert &lt;id-commit&gt;</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="avancado">
+        <h2>Avançado, Stash e Tags</h2>
+
+        <div class="card">
+          <p>
+            <strong>Guardar alterações temporariamente (Stash):</strong> Limpa a
+            área de trabalho guardando mudanças inacabadas numa gaveta.
+          </p>
+          <div class="code">
+            <code>git stash</code><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Recuperar e apagar o Stash:</strong> Traz de volta as
+            alterações guardadas e limpa a gaveta.
+          </p>
+          <div class="code">
+            <code>git stash pop</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Reaplicar commits (Rebase):</strong> Move a base da sua
+            branch atual para o topo de outra branch.
+          </p>
+          <div class="code">
+            <code>git rebase main</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Copiar commit específico (Cherry-pick):</strong> Pega apenas
+            um commit isolado de outra branch e traz para a atual.
+          </p>
+          <div class="code">
+            <code>git cherry-pick &lt;id-commit&gt;</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Criar Tag de versão:</strong> Marca um ponto específico do
+            histórico como um lançamento oficial.
+          </p>
+          <div class="code">
+            <code>git tag -a v1.0 -m "versao 1.0"</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Listar Tags:</strong> Exibe todas as versões marcadas no
+            repositório.
+          </p>
+          <div class="code">
+            <code>git tag</code><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p>
+            <strong>Manual de ajuda:</strong> Abre a documentação completa de
+            comandos do Git no terminal.
+          </p>
+          <div class="code">
+            <code>git help --all</code
+            ><button onclick="copiar(this)">Copiar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="fluxo">
+        <h2>Fluxo entre Áreas do Git (Local vs Remote)</h2>
+        <div class="card fluxo-grid">
+          <div class="area-box">
+            <strong>1. Working Directory</strong>
+            <p>Pasta de trabalho onde você edita os arquivos.</p>
+            <small>➔ <code>git add</code> envia para Staging</small>
+          </div>
+          <div class="area-box">
+            <strong>2. Staging Area</strong>
+            <p>Área de preparação antes de salvar a versão.</p>
+            <small>➔ <code>git commit</code> grava no Local Repo</small>
+          </div>
+          <div class="area-box">
+            <strong>3. Local Repository</strong>
+            <p>Histórico salvo na pasta oculta <code>.git</code>.</p>
+            <small>➔ <code>git push</code> envia para o Remote</small>
+          </div>
+          <div class="area-box remote">
+            <strong>4. Remote Repository (GitHub)</strong>
+            <p>Repositório online compartilhado.</p>
+            <small
+              >⬅ <code>git fetch</code> / <code>git pull</code> traz
+              atualizações</small
+            >
+          </div>
+        </div>
+      </section>
+
+      <footer><p>Estudos de Git</p></footer>
+    </div>
+    <script src="script/versionamento.js"></script>
+  </body>
 </html>
