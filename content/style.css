@@ -14,3 +14,10 @@ h2 {
   color: #0056b3;
   margin-top: 20px;
 }
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 6px;
+}
