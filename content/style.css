@@ -21,3 +21,16 @@ h2 {
   padding: 15px;
   border-radius: 6px;
 }
+
+.code {
+  background: #222;
+  color: #0f0;
+  padding: 10px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  cursor: pointer;
+}
