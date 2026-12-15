@@ -20,6 +20,18 @@ h2 {
   border: 1px solid #ddd;
   padding: 15px;
   border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.card a {
+  color: #0056b3;
+  text-decoration: none;
+}
+
+.card small {
+  display: block;
+  margin-top: 8px;
+  color: #666;
 }
 
 .code {
@@ -29,8 +41,30 @@ h2 {
   border-radius: 4px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
 }
 
 button {
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.fluxo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.area-box {
+  background: #e6f4f1;
+  border: 1px solid #8ecae6;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.area-box.remote {
+  background: #fde8e8;
+  border-color: #f4a261;
 }
