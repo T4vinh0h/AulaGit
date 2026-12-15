@@ -1,0 +1,2 @@
+function copiar(btn) {
+}
